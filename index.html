@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltaris Technologies</title>
+<meta name="description" content="Saltaris Technologies builds Agentic System Intelligence for biological production. First field: algae.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Layout idea: full-width colour bands as on the AlgaEurope poster (blue, navy, paper), one 1080px column, lime only for the decision. */
+:root{--blue:#1e3a8a;--navy:#0a163a;--mid:#3b5bdb;--lime:#c6f432;--paper:#f3f5fb;--ink:#0a163a;--soft:#c9d4f5;--line:rgba(255,255,255,.18);
+--display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:#fff;font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{font:600 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.band{padding:72px 0}.paper{background:var(--paper);color:var(--ink)}.paper .eyebrow{color:var(--blue)}.navy{background:var(--navy)}
+h2{font-size:clamp(28px,4vw,40px);margin-top:10px}.lead{max-width:62ch;margin-top:14px;color:var(--soft)}.paper .lead{color:#3a4668}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0}
+.mark{font:500 30px/1 var(--display);letter-spacing:.02em;text-decoration:none;display:inline-flex;flex-direction:column;align-items:flex-end}
+.mark small{font:500 13px/1 var(--body);letter-spacing:0;margin-top:2px}
+.top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none;color:var(--soft)}.top nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 80px}
+.hero h1{font-size:clamp(44px,7.4vw,84px)}.hero h1 span{color:var(--lime);display:block}
+.hero .sub{font-size:20px;margin-top:18px}.hero .lead{font-size:17px}
+.cta{display:inline-block;margin-top:28px;background:var(--lime);color:var(--navy);font-weight:600;padding:13px 22px;text-decoration:none}
+.cta:hover{background:#fff}
+.hero figure{margin:0}.hero svg{width:100%;height:auto;display:block}
+.hero figcaption{font-size:13px;color:var(--soft);margin-top:8px;max-width:44ch}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-bottom:56px}.top nav a:not(.keep){display:none}}
+</style>
+<header class="wrap">
+  <div class="top">
+    <a class="mark" href="#top" id="top" aria-label="Saltaris Technologies">SALTARIS<small>Technologies</small></a>
+    <nav><a href="#layer">What we build</a><a href="#start">How we start</a><a class="keep" href="#contact">Contact</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Agentic System Intelligence for biological production</p>
+      <h1 style="margin-top:14px">Data rich.<span>Decision poor.</span></h1>
+      <p class="lead">Plants log millions of readings and almost none of their decisions. Saltaris builds one layer that connects the partial answers, carries them through to the product sold, and counts how often it was right.</p>
+      <a class="cta" href="#contact">Send us your number</a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 300" role="img" aria-label="A batch grows well until harvest. After the harvest the value steps down. A ring marks the point where a decision was due.">
+        <defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="2.4" fill="#3b5bdb"/></pattern></defs>
+        <rect x="30" y="10" width="390" height="270" fill="url(#dots)" opacity=".9"/>
+        <path d="M10 250 C110 245 130 95 190 92 L230 92 L230 130 L280 130 L280 168 L335 168 L335 208 L385 208 L385 238 L418 238" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="280" cy="130" r="13" fill="#1e3a8a" stroke="#c6f432" stroke-width="3"/>
+        <g font-family="Instrument Sans,system-ui,sans-serif" font-size="13" fill="#fff"><text x="172" y="78">Harvest</text><text x="368" y="262">Sold</text><text x="300" y="120" fill="#c6f432" font-weight="600">Decision due</text></g>
+      </svg>
+      <figcaption>A batch that grew well. The steps down come after the harvest. The ring marks a decision nobody wrote down.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<style>
+.count{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.count .n{font:700 clamp(48px,8vw,92px)/1 var(--display);font-variant-numeric:tabular-nums}
+.count .q{font:700 clamp(30px,4.6vw,52px)/1.05 var(--display);color:var(--lime);border-left:2px solid var(--mid);padding-left:36px}
+.count p.s{color:var(--soft);font-size:15px;margin-top:8px;max-width:40ch}
+@media (max-width:820px){.count{grid-template-columns:1fr;gap:24px}.count .q{border-left:0;padding-left:0}}
+</style>
+<section class="band navy" style="padding:52px 0">
+  <div class="wrap count">
+    <div><p class="eyebrow">Last month in your plant</p><div class="n">2,592,000</div><p class="s">readings from a single sensor: one per second, for 30 days.</p></div>
+    <div class="q">How many decisions?<p class="s" style="font:400 15px/1.5 var(--body)">How many did your plant record, together with what you expected to happen? Keep that number in mind.</p></div>
+  </div>
+</section>
+
+<style>
+.probs{width:100%;border-collapse:collapse;margin-top:30px;font-size:16px}
+.probs th{font:600 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--blue);padding:0 14px 10px 0}
+.probs td{padding:11px 14px 11px 0;border-top:1px solid #cfd6ea;vertical-align:middle}
+.probs td:first-child{font:700 18px/1 var(--display);color:var(--blue);width:34px}
+.probs td:nth-child(2){font-weight:600;white-space:nowrap}.probs td:nth-child(3){color:#3a4668}
+.probs td:last-child{padding-right:0}.probs td:last-child span{display:block;background:var(--lime);padding:7px 10px;font-weight:600;font-size:15px}
+.scroll{overflow-x:auto}
+@media (max-width:700px){.probs td:nth-child(2){white-space:normal}.probs{min-width:620px}}
+</style>
+<section class="band paper">
+  <div class="wrap">
+    <p class="eyebrow">Why algae are hard to run</p>
+    <h2>Seven problems, seven answers</h2>
+    <p class="lead">Each has a partial answer in research. What is missing is the layer that connects them.</p>
+    <div class="scroll"><table class="probs">
+      <thead><tr><th></th><th>Problem</th><th>Core risk</th><th>What Saltaris builds</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Biological state</td><td>latent, adaptive, strain-specific</td><td><span>Hybrid model and soft sensing</span></td></tr>
+        <tr><td>2</td><td>Measurement</td><td>biofilm, bubbles, drift shift the signal</td><td><span>Sensor health as a process variable</span></td></tr>
+        <tr><td>3</td><td>Process dynamics</td><td>nonlinear, delayed, multi-scale</td><td><span>Forecasts with ranges, scored each time</span></td></tr>
+        <tr><td>4</td><td>Actuation</td><td>slower or coarser than detection</td><td><span>Time to detect vs. time to correct</span></td></tr>
+        <tr><td>5</td><td>Scale-up</td><td>light, heat and mass transfer change</td><td><span>Geometry- and scale-aware models</span></td></tr>
+        <tr><td>6</td><td>Economics</td><td>drying can destroy half the phycocyanin <sup>1</sup></td><td><span>End-to-end objective up to release</span></td></tr>
+        <tr><td>7</td><td>Autonomy</td><td>full autonomy not demonstrated so far <sup>2</sup></td><td><span>Staged autonomy, hard limits, fallback</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<style>
+.fn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.fn article{padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;min-height:230px}
+.fn b{font:700 34px/1 var(--display);color:var(--lime)}.fn h3{font-size:21px}.fn p{font-size:15.5px}
+.fn q{margin-top:auto;font-size:14.5px;padding:10px 12px;background:rgba(255,255,255,.1);quotes:"\201C" "\201D"}
+.fn .a{background:var(--navy)}.fn .b{background:#16307a}.fn .c{background:var(--mid)}
+.fn .d{background:var(--lime);color:var(--navy)}.fn .d b{color:var(--navy)}.fn .d q{background:rgba(10,22,58,.1)}
+.note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--soft)}
+.note strong{font:700 20px/1.2 var(--display);color:#fff}
+.math{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.stack div{padding:13px 16px;border:1px solid var(--line);margin-top:-1px;display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:15.5px}
+.stack div span:first-child{font:600 12px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.stack .m{background:var(--lime);color:var(--navy);border-color:var(--lime)}.stack .m span:first-child{color:var(--navy)}
+@media (max-width:900px){.fn{grid-template-columns:1fr 1fr}.math{grid-template-columns:1fr}}
+@media (max-width:520px){.fn{grid-template-columns:1fr}.fn article{min-height:0}.stack div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="layer">
+  <div class="wrap">
+    <p class="eyebrow">The missing layer</p>
+    <h2>One model core, four functions</h2>
+    <p class="lead">Agentic System Intelligence: a digital twin of your batch that connects the seven answers and stays with the batch until it is sold.</p>
+    <div class="fn">
+      <article class="a"><b>01</b><h3>Perceive</h3><p>State from signals you already log.</p><q>Batch 12: the paste is wetter than usual.</q></article>
+      <article class="b"><b>02</b><h3>Anticipate</h3><p>Early warning before a batch goes off-spec.</p><q>Standard drying: batch 12 will miss spec.</q></article>
+      <article class="c"><b>03</b><h3>Test</h3><p>Simulation before intervention.</p><q>Simulated: four hours longer, in spec.</q></article>
+      <article class="d"><b>04</b><h3>Propose</h3><p>The system proposes. A human decides.</p><q>Proposal: dry four hours longer. Approve?</q></article>
+    </div>
+    <div class="note"><strong>Not a dashboard. Not a chatbot.</strong><span>Messages for batch 12 are illustrative.</span></div>
+    <div class="math">
+      <div><h2 style="margin-top:0">Agents run the loop. Mathematics decides what is true.</h2>
+        <p class="lead">What you cannot measure is estimated from what you can. Every forecast comes with a range, and we count how often the range held.</p></div>
+      <div class="stack">
+        <div><span>Language models</span><span>explain and translate</span></div>
+        <div><span>Agents</span><span>run the loop: perceive, anticipate, test, propose</span></div>
+        <div class="m"><span>Mathematics</span><span>state, dynamics, uncertainty, decision</span></div>
+        <div><span>Your process</span><span>sensors, lab data, operators</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:18px 16px 4px 0;border-top:3px solid var(--blue);font-size:15.5px;color:#3a4668}
+.steps li::before{content:counter(s);font:700 26px/1 var(--display);color:var(--blue);display:block;margin-bottom:8px}
+.steps li strong{display:block;color:var(--ink);font:700 19px/1.2 var(--display);margin-bottom:4px}
+.steps li:last-child{border-top-color:#8fb800}
+.after{margin-top:26px;font:700 22px/1.25 var(--display);max-width:32ch}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.proof div{background:#fff;padding:22px 20px;border-left:4px solid var(--blue)}
+.proof b{font:700 46px/1 var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.proof strong{display:block;margin:8px 0 4px;font-size:17px}.proof p{font-size:15px;color:#3a4668}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:0 18px}.proof{grid-template-columns:1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band paper">
+  <div class="wrap">
+    <p class="eyebrow">How added value is proven</p>
+    <h2>A recommendation you can check</h2>
+    <ol class="steps">
+      <li><strong>Default</strong>Standard recipe, as always. Written down first.</li>
+      <li><strong>Forecast</strong>Saleable yield for both recipes, each with a range.</li>
+      <li><strong>Decision</strong>The operator decides.</li>
+      <li><strong>Measurement</strong>The lab measures at release.</li>
+      <li><strong>Score</strong>Scored against the result, misses included.</li>
+    </ol>
+    <p class="after">After one season you know how often the system was right, in your own numbers.</p>
+    <p class="eyebrow" style="margin-top:64px">What is proven, what is not</p>
+    <h2>Published by others, not by us</h2>
+    <div class="proof">
+      <div><b>96</b><strong>Less spread, same mean</strong><p>12 commercial reactors, 96 harvests: a model matched experienced operators, with lower variability. A higher average was not shown. <sup>3</sup></p></div>
+      <div><b>0</b><strong>Full autonomy: not demonstrated</strong><p>Ours included. So we advise first, and a human decides. <sup>2</sup></p></div>
+      <div><b>69&nbsp;%</b><strong>Ranges too narrow</strong><p>Promised 95 % coverage. Best of four methods: 69 %. Anaerobic digestion models on synthetic data, not algae. <sup>4</sup></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.fields div{border:1px solid var(--line);padding:22px 20px}.fields h3{font-size:22px;margin:10px 0 8px}.fields p{color:var(--soft);font-size:15.5px}
+.fields .first{background:var(--blue);border-color:var(--blue)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:14.5px}.tags span{border:1px solid var(--lime);color:var(--lime);padding:6px 12px}
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.start h3{font:600 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+.start ul{margin:0;padding:0;list-style:none}.start li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.start li strong{display:block}
+@media (max-width:820px){.fields,.start{grid-template-columns:1fr}}
+</style>
+<section class="band navy">
+  <div class="wrap">
+    <p class="eyebrow">One core, blue and green</p>
+    <h2>Same core across organisms, process steps and scales</h2>
+    <div class="fields">
+      <div class="first"><p class="eyebrow">Blue · first field</p><h3>Algae production</h3><p>Culture to released product. Next: seaweed, fish farms, hatcheries.</p></div>
+      <div><p class="eyebrow">Blue meets green · candidate</p><h3>Nutrient recovery</h3><p>Microalgae on digestate and process water.</p></div>
+      <div><p class="eyebrow">Green · candidate</p><h3>Residues to products</h3><p>C6 and C8 acids, flexible biogas, biopolymers, leaf protein.</p></div>
+    </div>
+    <div class="tags"><span>Raw data stays on site</span><span>Data residency in Europe</span></div>
+
+    <div id="start" style="padding-top:72px">
+      <p class="eyebrow">How we start</p>
+      <h2>Ninety days, one recurring decision</h2>
+      <p class="lead">Shadow operation first: the system forecasts and proposes, your operators decide as they do today.</p>
+      <div class="start">
+        <div><h3>You bring</h3><ul><li>One recurring decision</li><li>A reference measurement tied to the batch</li><li>An operator who may decide</li></ul></div>
+        <div><h3>We run</h3><ul><li><strong>1 · Data and process check</strong>The batch history is reconstructed and today's practice analysed.</li><li><strong>2 · Shadow operation</strong>Forecast, range and recommendation are logged before the lab releases the batch.</li></ul></div>
+        <div><h3>You get</h3><ul><li>A first estimate of the avoidable loss, from your own batches</li><li>A count of how often the forecasts held</li></ul></div>
+      </div>
+      <p class="lead" style="margin-top:22px">Next, only if it pays: a prospective trial, with metric and stop criteria agreed first.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ask{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.ask h2{font-size:clamp(34px,5.4vw,60px);margin-top:12px}.ask h2 span{color:var(--lime)}
+.who{margin:0;padding:0;list-style:none}.who li{padding:16px 0;border-top:1px solid var(--line)}.who li:last-child{border-bottom:1px solid var(--line)}
+.who strong{font:700 20px/1.2 var(--display);display:block;margin-bottom:2px}.who span{color:var(--soft);font-size:15.5px}
+.mail{display:inline-block;margin-top:26px;background:var(--lime);color:var(--navy);font-weight:600;padding:14px 22px;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{background:#fff}
+.where{margin-top:30px;font-size:15.5px;color:var(--soft);max-width:52ch}.where strong{color:#fff}
+@media (max-width:820px){.ask{grid-template-columns:1fr;gap:30px}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap ask">
+    <div>
+      <p class="eyebrow">Remember your number?</p>
+      <h2>The missing data point is <span>the decision.</span></h2>
+      <p class="lead">Saltaris puts it on record: forecast, choice, outcome, score. From decision poor to decision rich, in your own numbers.</p>
+      <a class="mail" href="mailto:josefine.staats@saltaris.de">josefine.staats@saltaris.de</a>
+      <p class="where"><strong>Meet us at AlgaEurope 2026, Valletta.</strong> Talk in the Industry session on Tuesday 8 December, 11:35. Poster 144, poster session on Thursday 10 December, 16:10.</p>
+    </div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:14px">In formation · no pilot yet · what we are looking for</p>
+      <ul class="who">
+        <li><strong>Producers</strong><span>Batches from harvest to release, including the off-spec ones.</span></li>
+        <li><strong>Researchers</strong><span>Groups in monitoring, modelling and control.</span></li>
+        <li><strong>Investors</strong><span>Funding for the proof rather than the promise.</span></li>
+      </ul>
+      <p class="where">More to come as we set up the company. This page will grow with it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);padding:44px 0 56px;font-size:14px;color:var(--soft)}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+footer h3{font:600 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+footer p+p{margin-top:8px}footer ol{margin:0;padding-left:18px}
+@media (max-width:820px){footer .cols{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap cols">
+    <div id="impressum">
+      <h3>Impressum</h3>
+      <p>Saltaris Technologies (in formation)<br>Josefine Staats<br>Kastanienallee 10, 10435 Berlin, Germany</p>
+      <p>E-mail: josefine.staats@saltaris.de</p>
+      <p>Responsible for the content: Josefine Staats, address as above.</p>
+      <p>This page sets no cookies and uses no tracking.</p>
+    </div>
+    <div>
+      <h3>Sources</h3>
+      <ol>
+        <li>Sarada et al. 1999, Process Biochem. 34</li>
+        <li>Lekhana et al. 2026, Front. Syst. Biol. 6</li>
+        <li>Kadosh et al. 2026, Comput. Electron. Agric. 252</li>
+        <li>Picard-Weibel et al. 2024, Bioresour. Technol. 394</li>
+      </ol>
+      <p>Batch 12 is an illustration.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
